@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CestoPlan
 
-## Getting Started
+Responzivní webová aplikace pro plánování cest. Web používá Next.js a TypeScript, databázi tvoří PostgreSQL a přístup k ní zajišťuje Prisma ORM.
 
-First, run the development server:
+## Spuštění lokálně
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Spusť databázi a pgAdmin příkazem: docker compose up -d
+2. Spusť web příkazy: npm install, potom npm run dev.
+3. Ověř připojení na adrese http://localhost:3000/api/health/database
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Odpověď {"ok":true,"database":"connected"} znamená, že aplikace komunikuje s PostgreSQL.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+pgAdmin je na adrese http://localhost:5050. Místní přihlašovací údaje jsou v souboru .env. Připojení PostgreSQL je v pgAdminu přednastavené jako CestoPlan PostgreSQL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Databáze
 
-## Learn More
+- Prisma modely jsou v prisma/schema.prisma.
+- Migrace jsou v prisma/migrations/.
+- Místní proměnné a hesla jsou v .env; tento soubor neukládej na GitHub.
+- PostgreSQL běží v Dockeru na portu 5432; pgAdmin na portu 5050.
 
-To learn more about Next.js, take a look at the following resources:
+Po změně modelů vytvoř a aplikuj migraci příkazem:
+npx prisma migrate dev --name popis_zmeny
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Hlavní části databáze
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- users a user_sessions – účty a přihlašovací relace
+- trips – uložené cesty a údaje z plánovacího formuláře
+- trip_days a activities – program cesty po dnech
+- suggested_places – doporučená místa pro cestu
+- packing_items – balicí seznam
