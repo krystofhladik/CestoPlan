@@ -17,11 +17,23 @@ export function AuthStyles() {
     .auth-card .between { justify-content: flex-end; margin-top: -7px; }
     .auth-card .check.terms { align-items: flex-start; line-height: 1.5; }
     .auth-card .check.terms input { margin-top: 1px; }
+    .auth-notice { display: flex; align-items: flex-start; gap: 12px; padding: 15px 16px; margin-top: 16px; border: 1px solid transparent; border-left-width: 4px; border-radius: 12px; animation: auth-notice-enter 260ms cubic-bezier(.2,.75,.25,1) both; }
+    .auth-notice__icon { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; font-size: 15px; font-weight: 750; }
+    .auth-notice__copy { display: grid; gap: 4px; padding-top: 1px; }
+    .auth-notice__copy strong { font-size: 12px; line-height: 1.4; }
+    .auth-notice__copy > span { font-size: 11px; line-height: 1.55; }
+    .auth-notice--success { color: #20553a; background: #edf7f0; border-color: #c7e4d0; border-left-color: #39855a; }
+    .auth-notice--success .auth-notice__icon { color: #fff; background: #39855a; }
+    .auth-notice--error { color: #7e271c; background: #fff1ef; border-color: #f0cbc5; border-left-color: #c54d3b; }
+    .auth-notice--error .auth-notice__icon { color: #fff; background: #c54d3b; }
+    .auth-notice--info { color: #674415; background: #fff8e8; border-color: #efdfb8; border-left-color: #d88a2f; }
+    .auth-notice--info .auth-notice__icon { color: #fff; background: #bd7621; }
+    @keyframes auth-notice-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 620px) {
       .auth-card { width: 100%; min-height: 0; padding: 20px 18px; }
       .auth-switch { margin-bottom: 24px; }
       .auth-card > .privacy { padding-top: 22px; }
     }
-    @media (prefers-reduced-motion: reduce) { .auth-panel { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .auth-panel, .auth-notice { animation: none; } }
   `}</style>;
 }
