@@ -93,7 +93,7 @@ export function Header() {
     <AccountMenuStyles />
     <header className="header">
       <Link className="brand" href="/" onClick={() => setSelectedSection("")}>
-        <b aria-hidden="true">◉</b>CestoPlan
+        <b aria-hidden="true" className="brand-mark" style={{ width: 40, height: 40, borderRadius: 12 }}><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="m17.6 6.8-3.1 6.7-6.7 3.1 3.1-6.7 6.7-3.1Z" /><path d="m10.9 9.9 3.6 3.6" /></svg></b>CestoPlan
       </Link>
       <nav className="desktop" aria-label="Hlavní navigace">
         <Link href="/" onClick={() => setSelectedSection("")} className={isHome ? "active" : ""} aria-current={isHome ? "page" : undefined}>Úvod</Link>
