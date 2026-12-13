@@ -48,6 +48,7 @@ export function Header() {
   const isDestinations = pathname === "/" && selectedSection === "destinace";
   const isHome = pathname === "/" && !isDestinations;
   const isPlan = pathname === "/plan";
+  const isTrips = pathname === "/cesty";
   const isLogin = pathname === "/prihlaseni";
 
   useEffect(() => {
@@ -99,7 +100,7 @@ export function Header() {
         <Link href="/" onClick={() => setSelectedSection("")} className={isHome ? "active" : ""} aria-current={isHome ? "page" : undefined}>Úvod</Link>
         <Link href="/#destinace" onClick={() => setSelectedSection("destinace")} className={isDestinations ? "active" : ""} aria-current={isDestinations ? "location" : undefined}>Zajímavá místa</Link>
         <span>Balicí seznam</span>
-        <Link href="/plan" className={isPlan ? "active" : ""} aria-current={isPlan ? "page" : undefined}>Moje cesty</Link>
+        <Link href="/cesty" className={isTrips ? "active" : ""} aria-current={isTrips ? "page" : undefined}>Moje cesty</Link>
       </nav>
       {authReady && user ? <details className="account-menu" ref={accountMenu}>
         <summary aria-label={`Účet uživatele ${user.name}`}>
@@ -108,7 +109,7 @@ export function Header() {
         </summary>
         <div className="account-popover">
           <div className="account-identity"><strong>{user.name}</strong><small>{user.email}</small></div>
-          <Link href="/plan" onClick={() => accountMenu.current?.removeAttribute("open")}>Moje cesty</Link>
+          <Link href="/cesty" onClick={() => accountMenu.current?.removeAttribute("open")}>Moje cesty</Link>
           <button type="button" onClick={signOut} disabled={signingOut}>{signingOut ? "Odhlašuji…" : "Odhlásit se"}</button>
           {accountError && <small className="account-menu__error" role="alert">{accountError}</small>}
         </div>
@@ -118,13 +119,13 @@ export function Header() {
         <nav>
           {authReady && user && <div className="menu-account">
             <div className="menu-account__identity"><strong>Ahoj, {user.name.split(/\s+/)[0]}</strong><small>{user.email}</small></div>
-            <Link href="/plan" onClick={() => mobileMenu.current?.removeAttribute("open")}>Moje cesty</Link>
+            <Link href="/cesty" onClick={() => mobileMenu.current?.removeAttribute("open")}>Moje cesty</Link>
             <button type="button" onClick={signOut} disabled={signingOut}>{signingOut ? "Odhlašuji…" : "Odhlásit se"}</button>
             {accountError && <small className="account-menu__error" role="alert">{accountError}</small>}
           </div>}
           <Link href="/" onClick={() => setSelectedSection("")} className={isHome ? "active" : ""} aria-current={isHome ? "page" : undefined}>Úvod</Link>
           <Link href="/#destinace" onClick={() => setSelectedSection("destinace")} className={isDestinations ? "active" : ""} aria-current={isDestinations ? "location" : undefined}>Zajímavá místa</Link>
-          <Link href="/plan" aria-current={isPlan ? "page" : undefined}>Naplánovat cestu</Link>
+          <Link href="/plan/destinace" aria-current={isPlan ? "page" : undefined}>Naplánovat cestu</Link>
           {authReady && !user && <Link href="/prihlaseni" aria-current={isLogin ? "page" : undefined}>Přihlásit se</Link>}
         </nav>
       </details>
@@ -139,8 +140,9 @@ export function Footer() {
 export function BottomNav({ active }: { active: string }) {
   return <nav className="bottom-nav" aria-label="Rychlá navigace">
     <Link className={active === "home" ? "on" : ""} href="/">⌂<small>Domů</small></Link>
-    <Link className={active === "plan" ? "on" : ""} href="/plan">⌁<small>Plán</small></Link>
+    <Link className={active === "plan" ? "on" : ""} href="/plan/destinace">⌁<small>Plán</small></Link>
     <Link href="/#destinace">◎<small>Místa</small></Link>
-    <span>♧<small>Cesty</small></span>
+    <Link className={active === "trips" ? "on" : ""} href="/cesty">♧<small>Cesty</small></Link>
   </nav>;
 }
+

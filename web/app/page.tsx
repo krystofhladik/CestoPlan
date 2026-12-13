@@ -38,7 +38,7 @@ export default function Home() {
               Řekněte nám, co máte rádi. My během chvilky připravíme osobní plán
               cesty od rána do večera.
             </p>
-            <Link className="primary" href="/plan">
+            <Link className="primary" href="/plan/destinace">
               Naplánovat dovolenou <span>→</span>
             </Link>
             <small className="hero-note desktop-only">
@@ -73,13 +73,13 @@ export default function Home() {
                 Oblíbená místa pro vaši další dovolenou.
               </p>
             </div>
-            <Link className="explore desktop-only" href="/plan">
+            <Link className="explore desktop-only" href="/plan/destinace">
               Prozkoumat destinace →
             </Link>
           </div>
           <div className="cards">
             {places.map(([name, country, note, tag, img]) => (
-              <Link className="card" href="/plan" key={name}>
+              <Link className="card" href={'/plan/destinace?destination=' + encodeURIComponent(name)} key={name}>
                 <div
                   role="img"
                   aria-label={name}
